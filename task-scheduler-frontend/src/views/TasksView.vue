@@ -111,7 +111,7 @@
       </div>
     </div>
 
-    <!-- Create/Edit Task Modal -->
+
     <div v-if="showCreateModal || editingTask" class="modal fade show d-block" style="background-color: rgba(0,0,0,0.5);">
       <div class="modal-dialog">
         <div class="modal-content">
