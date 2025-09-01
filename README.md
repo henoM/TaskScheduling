@@ -105,7 +105,7 @@ A lightweight internal task scheduling tool with a RESTful Laravel backend and r
 
 ### Features
 
-1. **Login**: Access the application at `http://localhost:3003`
+1. **Login**: Access the application at `http://localhost:3000`
 2. **Dashboard**: View task statistics and recent activity
 3. **Tasks**: Create, edit, and manage tasks
 4. **Users**: Manage users (admin only)
