@@ -1,0 +1,65 @@
+version: '3.8'
+
+services:
+  # MySQL Database
+  mysql:
+    image: mysql:8.0
+    container_name: task_scheduler_mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root_password
+      MYSQL_DATABASE: task_scheduler
+      MYSQL_USER: task_user
+      MYSQL_PASSWORD: task_password
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - task_scheduler_network
+
+  # Laravel Backend
+  backend:
+    build:
+      context: ./task-scheduler-backend
+      dockerfile: Dockerfile
+    container_name: task_scheduler_backend
+    restart: unless-stopped
+    environment:
+      DB_CONNECTION: mysql
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_DATABASE: task_scheduler
+      DB_USERNAME: task_user
+      DB_PASSWORD: task_password
+      APP_ENV: production
+      APP_DEBUG: false
+    ports:
+      - "8000:8000"
+    depends_on:
+      - mysql
+    volumes:
+      - ./task-scheduler-backend:/var/www/html
+    networks:
+      - task_scheduler_network
+
+  # Vue.js Frontend
+  frontend:
+    build:
+      context: ./task-scheduler-frontend
+      dockerfile: Dockerfile
+    container_name: task_scheduler_frontend
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    networks:
+      - task_scheduler_network
+
+volumes:
+  mysql_data:
+
+networks:
+  task_scheduler_network:
+    driver: bridge
